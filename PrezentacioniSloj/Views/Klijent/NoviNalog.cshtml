@@ -1,0 +1,125 @@
+@model PrezentacioniSloj.Models.NoviNalogModel
+@{
+    ViewData["Title"] = "Novi Nalog";
+}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h2 class="text-center">Kreiraj novi transportni nalog</h2>
+        <form asp-controller="Klijent" asp-action="NoviNalog" method="post" id="form-novi-nalog">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Naziv"></label>
+                <input asp-for="Naziv" class="form-control" placeholder="Transport robe" />
+                <span asp-validation-for="Naziv" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PolaznaDestinacija"></label>
+                <input asp-for="PolaznaDestinacija" class="form-control" placeholder="Beograd" />
+                <span asp-validation-for="PolaznaDestinacija" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="KrajnjaDestinacija"></label>
+                <input asp-for="KrajnjaDestinacija" class="form-control" placeholder="Novi Sad" />
+                <span asp-validation-for="KrajnjaDestinacija" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Nosivost"></label>
+                <input asp-for="Nosivost" class="form-control" type="number" step="0.1" placeholder="10.5" />
+                <span asp-validation-for="Nosivost" class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <div class="mb-2 d-flex justify-content-between align-items-center">
+                <label class="mb-0"><strong>Usputne tačke rute</strong> <span class="text-muted">(opciono)</span></label>
+                <button type="button" id="btn-dodaj-tacku" class="btn btn-outline-secondary btn-sm">+ Dodaj tačku</button>
+            </div>
+            <div id="tacke-rute-container"></div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary">Kreiraj</button>
+                <a class="btn btn-secondary" asp-controller="Klijent" asp-action="MojiNalozi">Nazad</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<template id="tacka-rute-template">
+    <div class="row g-2 mb-2 align-items-start tacka-rute-red">
+        <input type="hidden" name="TackeRute.Index" value="__INDEX__" />
+        <div class="col-5">
+            <input type="text" name="TackeRute[__INDEX__].Lokacija" class="form-control lokacija-input" placeholder="npr. Šabac" />
+            <div class="invalid-feedback lokacija-greska"></div>
+        </div>
+        <div class="col-5">
+            <input type="text" name="TackeRute[__INDEX__].Napomena" class="form-control" placeholder="napomena (opciono)" />
+        </div>
+        <div class="col-2">
+            <button type="button" class="btn btn-outline-danger btn-sm btn-ukloni-tacku">Ukloni</button>
+        </div>
+    </div>
+</template>
+
+<script>
+    (function () {
+        var container = document.getElementById('tacke-rute-container');
+        var template = document.getElementById('tacka-rute-template');
+        var brojac = 0;
+
+        // Regularni izraz: samo slova (uklj. dijakritike), razmaci i crtica, 2-100 karaktera.
+        var lokacijaRegex = /^[A-Za-zČĆŽŠĐčćžšđ\s-]{2,100}$/;
+
+        function validirajLokaciju(input) {
+            var greska = input.parentElement.querySelector('.lokacija-greska');
+            var prazno = input.value.trim().length === 0;
+            var validno = prazno || lokacijaRegex.test(input.value.trim());
+
+            if (!validno) {
+                input.classList.add('is-invalid');
+                greska.textContent = 'Lokacija sme sadržati samo slova, razmake i crtu (2-100 karaktera).';
+                greska.style.display = 'block';
+            } else {
+                input.classList.remove('is-invalid');
+                greska.style.display = 'none';
+            }
+            return validno;
+        }
+
+        function dodajRed() {
+            var indeks = brojac++;
+            var html = template.innerHTML.split('__INDEX__').join(indeks);
+            var wrapper = document.createElement('div');
+            wrapper.innerHTML = html.trim();
+            var red = wrapper.firstElementChild;
+            container.appendChild(red);
+
+            red.querySelector('.btn-ukloni-tacku').addEventListener('click', function () {
+                red.remove();
+            });
+
+            var lokacijaInput = red.querySelector('.lokacija-input');
+            lokacijaInput.addEventListener('input', function () {
+                validirajLokaciju(lokacijaInput);
+            });
+        }
+
+        document.getElementById('btn-dodaj-tacku').addEventListener('click', dodajRed);
+
+        document.getElementById('form-novi-nalog').addEventListener('submit', function (e) {
+            var sveValidno = true;
+            document.querySelectorAll('.lokacija-input').forEach(function (input) {
+                if (!validirajLokaciju(input)) sveValidno = false;
+            });
+            if (!sveValidno) {
+                e.preventDefault();
+            }
+        });
+
+        // Prva tačka rute odmah ponuđena
+        dodajRed();
+    })();
+</script>

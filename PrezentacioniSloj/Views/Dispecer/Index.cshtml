@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Dispečer Početna";
+}
+<div class="text-center">
+    <h1>Dobrodošli, Dispečeru</h1>
+    <div class="d-flex flex-column gap-2 align-items-center mt-4">
+        <a class="btn btn-primary" asp-controller="Dispecer" asp-action="KreiraniNalozi">Kreirani nalozi (za dodelu)</a>
+        <a class="btn btn-primary" asp-controller="Dispecer" asp-action="SviNalozi">Pregled svih naloga</a>
+        <a class="btn btn-outline-primary" asp-controller="Dispecer" asp-action="Stampa">Štampa svih naloga</a>
+        <a class="btn btn-outline-primary" asp-controller="Dispecer" asp-action="ParametarskaStampa">Parametarska štampa</a>
+    </div>
+</div>

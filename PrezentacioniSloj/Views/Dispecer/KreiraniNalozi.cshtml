@@ -1,0 +1,46 @@
+﻿@model List<PrezentacioniSloj.Models.TransportniNalogViewModel>
+@{
+    ViewData["Title"] = "Kreirani Nalozi";
+}
+<div class="text-center">
+    <h2>Kreirani nalozi za dodelu</h2>
+</div>
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Polazna</th>
+                <th>Krajnja</th>
+                <th>Nosivost (t)</th>
+                <th>Klijent</th>
+                <th>Datum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NalogID</td>
+                    <td>@item.Naziv</td>
+                    <td>@item.PolaznaDestinacija</td>
+                    <td>@item.KrajnjaDestinacija</td>
+                    <td>@item.Nosivost</td>
+                    <td>@item.Klijent</td>
+                    <td>@item.DatumKreiranja.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" asp-controller="Dispecer" asp-action="DodeliNalog" asp-route-id="@item.NalogID">Dodeli</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Nema kreiranih naloga za dodelu.</div>
+}
+<a class="btn btn-secondary" asp-controller="Dispecer" asp-action="Index">Nazad</a>

@@ -1,0 +1,6 @@
+@ServisniSloj_HostAddress = http://localhost:5259
+
+GET {{ServisniSloj_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

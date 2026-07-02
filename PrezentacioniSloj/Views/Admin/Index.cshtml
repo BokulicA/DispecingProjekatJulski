@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Admin Početna";
+}
+<div class="text-center">
+    <h1>Dobrodošli, Admine</h1>
+    <div class="d-flex flex-column gap-2 align-items-center mt-4">
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="Korisnici">Upravljanje korisnicima</a>
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="Vozaci">Upravljanje vozačima</a>
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="Kamioni">Upravljanje kamionima</a>
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="SviNalozi">Pregled svih naloga</a>
+        <a class="btn btn-outline-primary" asp-controller="Admin" asp-action="Stampa">Štampa svih naloga</a>
+        <a class="btn btn-outline-primary" asp-controller="Admin" asp-action="ParametarskaStampa">Parametarska štampa</a>
+    </div>
+</div>

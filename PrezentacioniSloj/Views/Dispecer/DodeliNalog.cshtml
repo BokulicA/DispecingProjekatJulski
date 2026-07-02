@@ -1,0 +1,50 @@
+﻿@model PrezentacioniSloj.Models.DodeliNalogModel
+@{
+    ViewData["Title"] = "Dodeli Nalog";
+    var vozaci = ViewBag.Vozaci as List<VozacViewModel>;
+    var kamioni = ViewBag.Kamioni as List<KamionViewModel>;
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="text-center">Dodeli nalog #@ViewBag.NalogID</h2>
+        <form asp-controller="Dispecer" asp-action="DodeliNalog" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="NalogID" value="@ViewBag.NalogID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="VozacID"></label>
+                <select asp-for="VozacID" class="form-control">
+                    <option value="">-- Izaberite vozača --</option>
+                    @if (vozaci != null)
+                    {
+                        @foreach (var v in vozaci)
+                        {
+                            <option value="@v.VozacID">@v.Ime @v.Prezime (@v.BrojTelefona)</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="VozacID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Registracija"></label>
+                <select asp-for="Registracija" class="form-control">
+                    <option value="">-- Izaberite kamion --</option>
+                    @if (kamioni != null)
+                    {
+                        @foreach (var k in kamioni)
+                        {
+                            <option value="@k.Registracija">@k.Registracija - @k.Marka (@k.Nosivost t)</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="Registracija" class="text-danger"></span>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Dodeli</button>
+                <a class="btn btn-secondary" asp-controller="Dispecer" asp-action="KreiraniNalozi">Nazad</a>
+            </div>
+        </form>
+    </div>
+</div>

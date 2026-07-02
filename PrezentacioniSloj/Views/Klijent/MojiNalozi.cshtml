@@ -1,0 +1,49 @@
+﻿@model List<PrezentacioniSloj.Models.TransportniNalogViewModel>
+@{
+    ViewData["Title"] = "Moji Nalozi";
+}
+<div class="text-center">
+    <h2>Moji nalozi</h2>
+    <a class="btn btn-success mb-3" asp-controller="Klijent" asp-action="NoviNalog">Kreiraj novi</a>
+</div>
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Polazna</th>
+                <th>Krajnja</th>
+                <th>Nosivost (t)</th>
+                <th>Vozač</th>
+                <th>Kamion</th>
+                <th>Status</th>
+                <th>Datum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NalogID</td>
+                    <td>@item.Naziv</td>
+                    <td>@item.PolaznaDestinacija</td>
+                    <td>@item.KrajnjaDestinacija</td>
+                    <td>@item.Nosivost</td>
+                    <td>@item.Vozac</td>
+                    <td>@item.Registracija</td>
+                    <td>@item.Status</td>
+                    <td>@item.DatumKreiranja.ToString("dd.MM.yyyy")</td>
+                    <td><a class="btn btn-sm btn-outline-primary" asp-controller="Klijent" asp-action="Detalji" asp-route-id="@item.NalogID">Detalji</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Nemate još naloga.</div>
+}
+<a class="btn btn-secondary" asp-controller="Klijent" asp-action="Index">Nazad</a>
